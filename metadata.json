@@ -1,0 +1,6 @@
+{
+  "name": "OdiBite",
+  "description": "30-day Odisha student budget diet planner with veg and non-veg options, 2 daily meals, monthly budget tracking, bazaar grocery list, and smart AI meal swaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

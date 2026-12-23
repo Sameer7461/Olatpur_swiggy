@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">OdiBite</string>
+    <string name="nav_today">Today</string>
+    <string name="nav_plan">30-Day</string>
+    <string name="nav_budget">Budget</string>
+    <string name="nav_bazaar">Bazaar</string>
+    <string name="nav_order">Order</string>
+    <string name="auth_headline">SVNIRTAR Olatpur meals &amp; budget</string>
+    <string name="auth_subtitle">30 rotating Odisha student days, veg &amp; non-veg balance, live ₹ tracking, and direct home delivery from Olatpur hotels.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_sign_in_hotel">Sign in as Hotel Owner (Google)</string>
+    <string name="auth_role_student">Student</string>
+    <string name="auth_role_hotel">Hotel / Shop</string>
+    <string name="label_veg">Veg</string>
+    <string name="label_non_veg">Non-Veg</string>
+    <string name="label_lunch">Mid-Day Meal</string>
+    <string name="label_dinner">Evening Meal</string>
+    <string name="action_mark_eaten">Mark eaten</string>
+    <string name="action_eaten">Eaten</string>
+    <string name="action_swap_meal">Swap meal</string>
+    <string name="action_ai_swap">Smart AI Swap</string>
+    <string name="action_save_budget">Save monthly budget</string>
+    <string name="action_add_expense">Add expense</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_call_hotel">Call</string>
+    <string name="action_whatsapp_order">WhatsApp</string>
+    <string name="action_sms_order">SMS</string>
+    <string name="action_order_delivery">Order Delivery</string>
+    <string name="desc_thali_hero">Homemade Odisha student thali with rice, dalma, saaga, and egg curry</string>
+    <string name="desc_bazaar_basket">Fresh Odisha market staples including lentils, chuda, eggs, and leafy greens</string>
+    <string name="desc_veg_badge">Vegetarian dish</string>
+    <string name="desc_non_veg_badge">Non-vegetarian dish</string>
+</resources>

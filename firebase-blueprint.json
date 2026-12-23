@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "MonthlyPlan": {
+      "title": "MonthlyPlan",
+      "description": "Per-user monthly food budget and dietary mode preferences for Odisha 30-day meal planning.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "monthlyBudgetInr": {
+          "type": "integer",
+          "description": "Monthly food budget in Indian Rupees (1000 to 25000)."
+        },
+        "dietMode": {
+          "type": "string",
+          "enum": ["BALANCED", "VEG_ONLY", "NON_VEG_HEAVY"],
+          "description": "Default veg/non-veg distribution across the month."
+        },
+        "vegDayIndices": {
+          "type": "array",
+          "description": "Weekday indices (1=Mon..7=Sun) kept vegetarian by default."
+        },
+        "customPrices": {
+          "type": "object",
+          "description": "Map of staple ingredient key to user-adjusted local Odisha unit price in INR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "monthlyBudgetInr", "dietMode", "vegDayIndices", "customPrices", "createdAt", "updatedAt"]
+    },
+    "DayMealSelection": {
+      "title": "DayMealSelection",
+      "description": "Per-day choice between Veg and Non-Veg for Lunch and Dinner, completion flags, and optional custom swap.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated owner UID." },
+        "dayNumber": { "type": "integer", "description": "Day index 1 to 30." },
+        "lunchType": { "type": "string", "enum": ["VEG", "NON_VEG"] },
+        "dinnerType": { "type": "string", "enum": ["VEG", "NON_VEG"] },
+        "lunchDone": { "type": "boolean" },
+        "dinnerDone": { "type": "boolean" },
+        "lunchSwapTitle": { "type": "string" },
+        "lunchSwapCost": { "type": "integer" },
+        "lunchSwapProtein": { "type": "integer" },
+        "lunchSwapCalories": { "type": "integer" },
+        "lunchSwapPrepMin": { "type": "integer" },
+        "lunchSwapIngredients": { "type": "array" },
+        "lunchSwapSteps": { "type": "array" },
+        "dinnerSwapTitle": { "type": "string" },
+        "dinnerSwapCost": { "type": "integer" },
+        "dinnerSwapProtein": { "type": "integer" },
+        "dinnerSwapCalories": { "type": "integer" },
+        "dinnerSwapPrepMin": { "type": "integer" },
+        "dinnerSwapIngredients": { "type": "array" },
+        "dinnerSwapSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dayNumber", "lunchType", "dinnerType", "lunchDone", "dinnerDone", "createdAt", "updatedAt"]
+    },
+    "BudgetExpense": {
+      "title": "BudgetExpense",
+      "description": "Extra real-world grocery or food spend logged by the student during the month.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["RICE_GRAINS", "VEGGIES", "PROTEIN", "OIL_SPICES", "SNACKS_OTHER"]
+        },
+        "amountInr": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "amountInr", "createdAt", "updatedAt"]
+    },
+    "BazaarCheckItem": {
+      "title": "BazaarCheckItem",
+      "description": "Purchase check-off state for an aggregated staple ingredient in the monthly bazaar list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemKey": { "type": "string" },
+        "purchased": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemKey", "purchased", "createdAt", "updatedAt"]
+    },
+    "HotelProfile": {
+      "title": "HotelProfile",
+      "description": "Registered SVNIRTAR Olatpur restaurant or shop offering student home delivery.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Authenticated hotel owner UID." },
+        "name": { "type": "string", "description": "Restaurant display name." },
+        "phone": { "type": "string", "description": "10-digit Indian mobile number." },
+        "deliveryOpen": { "type": "boolean", "description": "Whether delivery orders are currently accepted." },
+        "deliveryFeeInr": { "type": "integer", "description": "Delivery fee in INR (0 to 100)." },
+        "minOrderInr": { "type": "integer", "description": "Minimum order amount in INR." },
+        "prepTimeLabel": { "type": "string", "description": "Estimated preparation and delivery time label." },
+        "vegAvailable": { "type": "boolean" },
+        "nonVegAvailable": { "type": "boolean" },
+        "specialty": { "type": "string" },
+        "upiId": { "type": "string", "description": "Optional hotel UPI ID for direct online payments." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid", "name", "phone", "deliveryOpen", "deliveryFeeInr",
+        "minOrderInr", "prepTimeLabel", "vegAvailable", "nonVegAvailable",
+        "specialty", "createdAt", "updatedAt"
+      ]
+    },
+    "DeliveryOrder": {
+      "title": "DeliveryOrder",
+      "description": "Student home delivery order placed to an Olatpur hotel.",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentPhone": { "type": "string" },
+        "hostelAddress": { "type": "string" },
+        "hotelId": { "type": "string" },
+        "hotelName": { "type": "string" },
+        "hotelPhone": { "type": "string" },
+        "hotelOwnerUid": { "type": "string" },
+        "hotelUpiId": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "dietType": { "type": "string", "enum": ["VEG", "NON_VEG", "MIXED"] },
+        "totalInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PLACED", "ACCEPTED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "paymentMode": { "type": "string", "enum": ["UPI_ONLINE", "CASH_ON_DELIVERY", "UPI_ON_DELIVERY"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PAID_CLAIMED", "CONFIRMED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "studentUid", "studentName", "studentPhone", "hostelAddress",
+        "hotelId", "hotelName", "hotelPhone", "hotelOwnerUid",
+        "itemsSummary", "dietType", "totalInr", "status",
+        "paymentMode", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "StudentBodyProfile": {
+      "title": "StudentBodyProfile",
+      "description": "Student weight, height, age, activity level, and Fat Loss / Maintain / Fat Gain nutrition goal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated owner UID." },
+        "weightKg": { "type": "number", "description": "Current weight in kilograms (25 to 250)." },
+        "heightCm": { "type": "number", "description": "Height in centimeters (100 to 240)." },
+        "targetWeightKg": { "type": "number", "description": "Goal weight in kilograms (25 to 250)." },
+        "ageYears": { "type": "integer", "description": "Age in years (15 to 90)." },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "activityLevel": { "type": "string", "enum": ["SEDENTARY", "LIGHT", "MODERATE", "ACTIVE"] },
+        "nutritionGoal": { "type": "string", "enum": ["FAT_LOSS", "MAINTAIN", "FAT_GAIN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "weightKg", "heightCm", "targetWeightKg",
+        "ageYears", "gender", "activityLevel", "nutritionGoal",
+        "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/StudentBodyProfile" },
+      "description": "Student body measurements and personalized nutrition goal profile."
+    },
+    "/users/{userId}/months/{monthId}": {
+      "schema": { "$ref": "#/entities/MonthlyPlan" },
+      "description": "User's monthly budget configuration and custom local Odisha prices."
+    },
+    "/users/{userId}/months/{monthId}/days/{dayId}": {
+      "schema": { "$ref": "#/entities/DayMealSelection" },
+      "description": "Daily Veg/Non-Veg selection, completion check-ins, and optional meal swap overrides."
+    },
+    "/users/{userId}/months/{monthId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/BudgetExpense" },
+      "description": "Logged market expenses for the month."
+    },
+    "/users/{userId}/months/{monthId}/bazaar/{itemKey}": {
+      "schema": { "$ref": "#/entities/BazaarCheckItem" },
+      "description": "Checked-off grocery items for the month's bazaar list."
+    },
+    "/hotels/{hotelId}": {
+      "schema": { "$ref": "#/entities/HotelProfile" },
+      "description": "Directory of SVNIRTAR Olatpur restaurants and delivery availability."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/DeliveryOrder" },
+      "description": "Student home delivery orders shared between student and hotel owner."
+    }
+  }
+}
